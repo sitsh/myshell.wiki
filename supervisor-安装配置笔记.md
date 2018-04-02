@@ -74,8 +74,8 @@ files = /etc/supervisor/conf.d/*.conf
 ```
 
 # 配置完成后 启动遇到 下面这2个错误
-error: <class 'socket.error'>, [Errno 2] No such file or directory: file: /usr/lib/python2.7/socket.py line: 228
-Error: Cannot open an HTTP server: socket.error reported errno.EADDRNOTAVAIL (99)
+> error: <class 'socket.error'>, [Errno 2] No such file or directory: file: /usr/lib/python2.7/socket.py line: 228
+> Error: Cannot open an HTTP server: socket.error reported errno.EADDRNOTAVAIL (99)
 等各类错误 网上查询了一下 
 第一个错误是 supervisor启动用户没有相关目录写权限
 ```sudo chmod 777 /run
