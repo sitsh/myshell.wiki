@@ -74,15 +74,20 @@ files = /etc/supervisor/conf.d/*.conf
 ```
 
 # 配置完成后 启动遇到 下面这2个错误
+
 > error: <class 'socket.error'>, [Errno 2] No such file or directory: file: /usr/lib/python2.7/socket.py line: 228
+
 > Error: Cannot open an HTTP server: socket.error reported errno.EADDRNOTAVAIL (99)
+
 等各类错误 网上查询了一下 
-第一个错误是 supervisor启动用户没有相关目录写权限
-```sudo chmod 777 /run
+第一个错误是 supervisor启动用户没有相关目录写权限 
+```
+sudo chmod 777 /run
 ```
 配置里面相关目录权限都要检查一遍
+
 第二个错误是 开启web ui 是绑定了公网ip 后出现的。网上查了一下 不知道啥原因。
-解决方案是 nginx 反向代理解决 web UI 设定在 本机 127.0.0.1:9001 上解决了。
+解决方案是 nginx 反向代理解决。把 web UI 监听端口设定在 本机 127.0.0.1:9001 然后通过 nginx反代访问。
 
 # 记录一些配置详细
 ```
